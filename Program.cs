@@ -45,6 +45,7 @@ WebSocketOptions wsOptions = new()
 };
 
 app.UseHttpLogging();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseAuthorization();
 app.UseWebSockets(wsOptions);
@@ -141,6 +142,8 @@ else
 NameServer.Init(app);
 API.Init(app);
 Auth.Init(app);
+Inventions.Init(app);
+WebSiteApi.Init(app);
 Accounts.Init(app);
 Matchmaking.Init(app);
 Commerce.Init(app);

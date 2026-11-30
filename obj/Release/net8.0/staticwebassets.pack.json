@@ -1,6 +1,14 @@
 {
   "Files": [
     {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\4cf9fa80-c3dc-470c-90df-87caa95de11f.jpg",
+      "PackagePath": "staticwebassets\\4cf9fa80-c3dc-470c-90df-87caa95de11f.jpg"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\63a95e9a-4f97-4e4b-af4c-46337378cede.jpg",
+      "PackagePath": "staticwebassets\\63a95e9a-4f97-4e4b-af4c-46337378cede.jpg"
+    },
+    {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\Activity_Image_AR.png",
       "PackagePath": "staticwebassets\\Activity_Image_AR.png"
     },
@@ -133,6 +141,10 @@
       "PackagePath": "staticwebassets\\RecCenter.jpg"
     },
     {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\a74ba9fa-cb80-4659-a61e-5068526435cf.jpg",
+      "PackagePath": "staticwebassets\\a74ba9fa-cb80-4659-a61e-5068526435cf.jpg"
+    },
+    {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\config\\1b057e6e-979d-4f30-8856-a386f77c90da",
       "PackagePath": "staticwebassets\\config"
     },
@@ -143,6 +155,14 @@
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\config\\config.json",
       "PackagePath": "staticwebassets\\config\\config.json"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\e1752ca4-2569-4776-b495-db003894a99c.jpg",
+      "PackagePath": "staticwebassets\\e1752ca4-2569-4776-b495-db003894a99c.jpg"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\e798a8d5-f2b7-4385-a117-6e130f2b917b.jpg",
+      "PackagePath": "staticwebassets\\e798a8d5-f2b7-4385-a117-6e130f2b917b.jpg"
     },
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\lemres.png",
@@ -157,8 +177,148 @@
       "PackagePath": "staticwebassets\\other\\deviceauth.html.bak-20261125-212825-remaster-wireup"
     },
     {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\admin.css",
+      "PackagePath": "staticwebassets\\recnet\\admin.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\app.js",
+      "PackagePath": "staticwebassets\\recnet\\app.js"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\badges.css",
+      "PackagePath": "staticwebassets\\recnet\\badges.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\community-board.css",
+      "PackagePath": "staticwebassets\\recnet\\community-board.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\dark.css",
+      "PackagePath": "staticwebassets\\recnet\\dark.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\developer.css",
+      "PackagePath": "staticwebassets\\recnet\\developer.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\developer.html",
+      "PackagePath": "staticwebassets\\recnet\\developer.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\developer.js",
+      "PackagePath": "staticwebassets\\recnet\\developer.js"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\events.css",
+      "PackagePath": "staticwebassets\\recnet\\events.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\features.css",
+      "PackagePath": "staticwebassets\\recnet\\features.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\font.css",
+      "PackagePath": "staticwebassets\\recnet\\font.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\FuturaPT-Bold.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\FuturaPT-Bold.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\FuturaPT-Book.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\FuturaPT-Book.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\FuturaPT-Heavy.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\FuturaPT-Heavy.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\import\\Futura PT\\Futura PT Bold\\Futura PT Bold.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\import\\Futura PT\\Futura PT Bold\\Futura PT Bold.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\import\\Futura PT\\Futura PT Book\\Futura PT Book.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\import\\Futura PT\\Futura PT Book\\Futura PT Book.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\import\\Futura PT\\Futura PT Heavy\\Futura PT Heavy.ttf",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\import\\Futura PT\\Futura PT Heavy\\Futura PT Heavy.ttf"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\fonts\\import\\Futura PT\\readme.html",
+      "PackagePath": "staticwebassets\\recnet\\fonts\\import\\Futura PT\\readme.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\index.html",
+      "PackagePath": "staticwebassets\\recnet\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\mocha-logo.png",
+      "PackagePath": "staticwebassets\\recnet\\mocha-logo.png"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\mocha.css",
+      "PackagePath": "staticwebassets\\recnet\\mocha.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\mocha.html",
+      "PackagePath": "staticwebassets\\recnet\\mocha.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\mocha.js",
+      "PackagePath": "staticwebassets\\recnet\\mocha.js"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\photo.css",
+      "PackagePath": "staticwebassets\\recnet\\photo.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\privacy.css",
+      "PackagePath": "staticwebassets\\recnet\\privacy.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\privacy.html",
+      "PackagePath": "staticwebassets\\recnet\\privacy.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\room-placeholder.svg",
+      "PackagePath": "staticwebassets\\recnet\\room-placeholder.svg"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\rrplus.png",
+      "PackagePath": "staticwebassets\\recnet\\rrplus.png"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\shop.css",
+      "PackagePath": "staticwebassets\\recnet\\shop.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\styles.css",
+      "PackagePath": "staticwebassets\\recnet\\styles.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\tokens.css",
+      "PackagePath": "staticwebassets\\recnet\\tokens.css"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\tos.html",
+      "PackagePath": "staticwebassets\\recnet\\tos.html"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\recnet\\troll-logo.png",
+      "PackagePath": "staticwebassets\\recnet\\troll-logo.png"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room.bak-20261125-234000-rro-downgrade\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room",
+      "PackagePath": "staticwebassets\\room.bak-20261125-234000-rro-downgrade\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room"
+    },
+    {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room",
       "PackagePath": "staticwebassets\\room\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-ee0519af-0dd4-456b-a064-3f954191cdb0.room",
+      "PackagePath": "staticwebassets\\room\\2-ee0519af-0dd4-456b-a064-3f954191cdb0.room"
     },
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\video\\oobe-intro.mp4",

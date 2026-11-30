@@ -30,26 +30,10 @@ public static class Rooms
         File.WriteAllText("ServerData/RoomNamesToIds.json", JsonSerializer.Serialize(newRoomNamesToIds));
     }
     
-    // Every room read must carry the beta tag; the 2023 client uses it to
-    // unlock Maker Pen tools/skins. Keep it idempotent for older room files.
     private static Room LoadRoom(string path)
     {
-        Room room = JsonSerializer.Deserialize<Room>(File.ReadAllText(path))
+        return JsonSerializer.Deserialize<Room>(File.ReadAllText(path))
             ?? throw new InvalidOperationException("Empty room file: " + path);
-
-        room.Tags ??= new();
-
-        Tags? beta = room.Tags.FirstOrDefault(t => string.Equals(t.Tag, "beta", StringComparison.OrdinalIgnoreCase));
-        if (beta == null)
-        {
-            room.Tags.Insert(0, new("beta", 1));
-        }
-        else
-        {
-            beta.Type = 1;
-        }
-
-        return room;
     }
 
     public static void Init(WebApplication app)
@@ -177,7 +161,6 @@ public static class Rooms
             }
 
             List<Tags> tags = new();
-            tags.Add(new("beta", 1));
             tags.Add(new("community", 2));
             tags.Add(new("screen", 2));
             tags.Add(new("walkvr", 2));
@@ -391,7 +374,7 @@ public static class Rooms
                     SubRoomId = (int)room.SubRooms[0].SubRoomId,
                     SubRoomDataSaveId = 1001,
                     ReferencedUnityAssetIds = Array.Empty<object>(),
-                    PersistenceVersion = 50,
+                    PersistenceVersion = 38,
                     OMVersion = 0,
                     CreatedAt = DateTime.Now,
                     UgcSubVersion = 0,
@@ -434,7 +417,7 @@ public static class Rooms
                     SubRoomId = (int)room.SubRooms[0].SubRoomId,
                     SubRoomDataSaveId = 1001,
                     ReferencedUnityAssetIds = Array.Empty<object>(),
-                    PersistenceVersion = 50,
+                    PersistenceVersion = 38,
                     OMVersion = 0,
                     CreatedAt = DateTime.Now,
                     UgcSubVersion = 0,
@@ -442,7 +425,8 @@ public static class Rooms
             }
 
             room.SubRooms[0].CurrentSave.DataBlob = saveRequest.SubRoomData.Filename;
-            room.SubRooms[0].CurrentSave.PersistenceVersion = saveRequest.PersistenceVersion;
+            // Normalize saves to the persistence version used by the 20230331/20230405 clients.
+            room.SubRooms[0].CurrentSave.PersistenceVersion = 38;
             
             ApiResponse response = new()
             {

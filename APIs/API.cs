@@ -498,30 +498,9 @@ public static class API
             return true;
         });
 
-        app.MapGet("/api/inventions/v2/mine", () =>
-        {
-            app.Logger.LogWarning("(API) /api/inventions/v2/mine STUB");
-
-            return "[]";
-        });
-
         app.MapGet("/api/apple/musicpromotion/active", () =>
         {
             return true;
-        });
-
-        app.MapGet("/api/inventions/v2/search", (int skip, int take) =>
-        {
-            app.Logger.LogWarning("(API) /api/inventions/v2/search STUB");
-            
-            return "[]";
-        });
-
-        app.MapGet("/api/inventions/v1/room", (int id) =>
-        {
-            app.Logger.LogWarning("(API) /api/inventions/v1/room STUB");
-
-            return "[]";
         });
 
         app.MapGet("/api/keepsakes/globalconfig", () =>

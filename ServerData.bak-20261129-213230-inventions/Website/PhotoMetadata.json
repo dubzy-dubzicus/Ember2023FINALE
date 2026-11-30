@@ -1,0 +1,25 @@
+{
+  "Photos": [
+    {
+      "path": "e798a8d5-f2b7-4385-a117-6e130f2b917b.jpg",
+      "ownerAccountId": 3,
+      "takenAt": "2026-11-26T03:00:57Z",
+      "cheerCount": 0,
+      "comments": []
+    },
+    {
+      "path": "a74ba9fa-cb80-4659-a61e-5068526435cf.jpg",
+      "ownerAccountId": 3,
+      "takenAt": "2026-11-26T03:06:47Z",
+      "cheerCount": 0,
+      "comments": []
+    },
+    {
+      "path": "4cf9fa80-c3dc-470c-90df-87caa95de11f.jpg",
+      "ownerAccountId": 3,
+      "takenAt": "2026-11-26T03:07:04Z",
+      "cheerCount": 0,
+      "comments": []
+    }
+  ]
+}

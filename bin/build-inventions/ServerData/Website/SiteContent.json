@@ -1,0 +1,16 @@
+{
+  "Events": [],
+  "Announcements": [
+    {
+      "id": 1,
+      "kind": "info",
+      "pinned": true,
+      "published": true,
+      "createdAt": "2026-11-26T03:00:00Z",
+      "updatedAt": "2026-11-26T03:00:00Z",
+      "title": "GalNet is online",
+      "bodyMarkdown": "Gallium is running on the 2023 server. Rooms, photos, and player profiles on this site are read directly from the live server data.",
+      "authorName": "Gallium"
+    }
+  ]
+}

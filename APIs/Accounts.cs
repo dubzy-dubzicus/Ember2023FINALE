@@ -102,6 +102,49 @@ public static class Accounts
             return Results.NotFound();
         }).DisableAntiforgery();
 
+        app.MapGet("/emojiConfig/whitelistedEmojis", () => Results.Ok(EmojiCatalog.Emojis));
+        app.MapGet("/acc/emojiConfig/whitelistedEmojis", () => Results.Ok(EmojiCatalog.Emojis));
+
+        IResult HandleEmoji(
+            [FromForm] string? displayEmoji,
+            [FromForm] string? emoji,
+            [FromForm] string? value,
+            HttpRequest request)
+        {
+            LoggedInUser? user = FindUser(request);
+            if (user is null)
+            {
+                return Results.NotFound();
+            }
+
+            string selected = displayEmoji ?? emoji ?? value ?? string.Empty;
+            selected = Uri.UnescapeDataString(selected).Trim();
+
+            if (selected.Length > 32 || selected.Any(char.IsControl))
+            {
+                app.Logger.LogWarning($"(Accounts) rejected emoji for account {user.id}: length={selected.Length}");
+                return Results.BadRequest(new
+                {
+                    success = false,
+                    error = "invalid_displayEmoji"
+                });
+            }
+
+            app.Logger.LogInformation($"(Accounts) /account/me/emoji account={user.id} emoji={selected}");
+            user.account.displayEmoji = selected;
+            File.WriteAllText("ServerData/Accounts/" + user.id + "/user.json", JsonSerializer.Serialize(user.account));
+
+            return Results.Ok(new ApiResponse
+            {
+                success = true,
+                error = string.Empty,
+                value = null
+            });
+        }
+
+        app.MapPut("/account/me/emoji", HandleEmoji).DisableAntiforgery();
+        app.MapPut("/acc/account/me/emoji", HandleEmoji).DisableAntiforgery();
+
         app.MapPut("/account/me/username", ([FromForm] string username, HttpRequest request) =>
         {
             foreach (var user in Auth.currentUsers)
@@ -161,5 +204,16 @@ public static class Accounts
 
             return privacySettings;
         });
+    }
+
+    private static LoggedInUser? FindUser(HttpRequest request)
+    {
+        string token = request.Headers.Authorization.ToString();
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            return null;
+        }
+
+        return Auth.currentUsers.FirstOrDefault(user => user.token == token);
     }
 }

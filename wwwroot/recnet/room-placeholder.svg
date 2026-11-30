@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Gallium room cover">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b2d"/>
+      <stop offset="1" stop-color="#2a1740"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g fill="none" stroke="#8f7bff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M230 230V150a90 90 0 0 1 180 0v80"/>
+    <rect x="200" y="220" width="240" height="82" rx="16"/>
+    <path d="M320 220v82"/>
+  </g>
+  <text x="320" y="330" fill="#f5f5f5" font-family="Roboto, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Gallium</text>
+</svg>

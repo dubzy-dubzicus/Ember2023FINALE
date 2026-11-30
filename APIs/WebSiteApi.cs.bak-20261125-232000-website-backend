@@ -1,0 +1,51 @@
+namespace asdfasdf.APIs;
+
+/// <summary>
+/// Small compatibility surface for the restored GalNet website. This only
+/// reports live server counters from the current FemRec/Gallium data folders;
+/// it does not bring back the old Mocha database or controllers.
+/// </summary>
+public static class WebSiteApi
+{
+    public static void Init(WebApplication app)
+    {
+        app.MapGet("/recnet/mocha", () => ServePage(app, "mocha.html"));
+        app.MapGet("/recnet/developer", () => ServePage(app, "developer.html"));
+        app.MapGet("/recnet/privacy", () => ServePage(app, "privacy.html"));
+        app.MapGet("/recnet/tos", () => ServePage(app, "tos.html"));
+        app.MapGet("/privacy", () => ServePage(app, "privacy.html"));
+        app.MapGet("/tos", () => ServePage(app, "tos.html"));
+
+        app.MapGet("/recnet/api/status", () =>
+        {
+            int rooms = CountDirectories("ServerData/Rooms");
+            int accounts = CountDirectories("ServerData/Accounts");
+            int cachedAccounts = CountDirectories("ServerData/CachedAccounts");
+            int online = Auth.currentUsers?.Count ?? 0;
+
+            return new
+            {
+                status = "online",
+                rooms,
+                photos = 0,
+                registeredPlayers = Math.Max(accounts, cachedAccounts),
+                onlinePlayers = online,
+                connectedSockets = online
+            };
+        });
+    }
+
+    private static IResult ServePage(WebApplication app, string fileName)
+    {
+        string webRoot = app.Environment.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+        string path = Path.Combine(webRoot, "recnet", fileName);
+        return File.Exists(path)
+            ? Results.File(path, "text/html; charset=utf-8")
+            : Results.NotFound();
+    }
+
+    private static int CountDirectories(string path)
+    {
+        return Directory.Exists(path) ? Directory.GetDirectories(path).Length : 0;
+    }
+}

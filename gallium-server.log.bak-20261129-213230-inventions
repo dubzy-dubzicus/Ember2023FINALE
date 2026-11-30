@@ -1,0 +1,1503 @@
+info: Gallium[0]
+      Gallium/GalNet backend ready on http://127.0.0.1:2059 (public entry https://ember.tail298318.ts.net)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:2059
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\dubzy\Documents\GitHub\Ember2023FINALE
+warn: Gallium[0]
+      (Rooms) /rooms/id/subrooms/id/saves STUB
+info: Gallium[0]
+      VersionCheck: 20230331 p=0 (GalNet accepts 2023-04 builds)
+info: Gallium[0]
+      (Auth) token grant=cached_login client=recroom platform=76561198706310245
+info: Gallium[0]
+      Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwIiwicm9sZSI6WyJpbmZsdWVuY2VyIiwiZGV2ZWxvcGVyIiwibW9kZXJhdG9yIiwic2NyZWVuc2hhcmUiLCJrZWVwc2FrZSIsImxpdmVrZWVwc2FrZWV2ZW50cm9vbXNhdmVvdmVycmlkZSIsIm11bHRpaW5zdGFuY2VldmVudCIsImJldGFzdHVkaW8iLCJ1Z2Nsb2MiXSwiaWF0IjoxNzk2MDA0MjI4LCJleHAiOjE3OTg1OTYyMjgsImlzcyI6InJlY2NjIn0.fzbyjeFv8z_3vCF4FcrX7AOb1KmW2yEkytl_7APEZPE
+warn: Gallium[0]
+      (API) /api/customAvatarItems/v1/isCreationAllowedForAccount STUB
+warn: Gallium[0]
+      (API) /api/PlayerReporting/v1/moderationBlockDetails STUB
+warn: Gallium[0]
+      (econ) /api/objectives/v1/myprogress STUB
+warn: Gallium[0]
+      (econ) /api/checklist/v1/current STUB
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (API) /api/players/v2/progression/bulk STUB
+3
+warn: Gallium[0]
+      (API) /api/playerReputation/v2/bulk STUB
+warn: Gallium[0]
+      (econ) /econ/customAvatarItems/v1/owned STUB
+warn: Gallium[0]
+      (Clubs) /announcements/v2/mine/unread STUB
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (Clubs) /club/mine/member STUB
+info: Gallium[0]
+      Removing setting PlayerSessionCount
+info: Gallium[0]
+      Adding setting PlayerSessionCount with value 9
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (API) /api/quickPlay/v1/getandclear STUB
+warn: Gallium[0]
+      (API) /api/config/v2 STUB
+warn: Gallium[0]
+      (API) /api/messages/v2/get STUb
+warn: Gallium[0]
+      (econ) /api/challenge/v2/getCurrent STUB
+warn: Gallium[0]
+      (Clubs) /club/home/me STUB
+warn: Gallium[0]
+      (Clubs) /announcements/v2/mine/unread STUB
+warn: Gallium[0]
+      (Clubs) /announcements/v2/subscription/mine/unread STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (API) /api/announcement/v1/get STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      (API) /api/PlayerReporting/v1/voteToKickReasons STUB
+warn: Gallium[0]
+      (econ) /api/equipment/v2/getUnlocked STUB
+warn: Gallium[0]
+      (econ) /api/consumables/v2/getUnlocked STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/objectives/v1/myprogress STUB
+warn: Gallium[0]
+      (API) /api/images/v2/named STUB
+warn: Gallium[0]
+      (econ) /api/avatar/v2/gifts STUB
+warn: Gallium[0]
+      (econ) /api/gamerewards/v1/pending STUB
+warn: Gallium[0]
+      (API) /api/playerevents/v1/all STUB
+warn: Gallium[0]
+      (econ) /api/roomkeys/v1/mine STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      Removing setting DebugGuiEnabled
+info: Gallium[0]
+      Adding setting DebugGuiEnabled with value True
+info: Gallium[0]
+      {"type":1,"invocationId":"3","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      Removing setting DebugGuiEnabled
+info: Gallium[0]
+      Adding setting DebugGuiEnabled with value False
+warn: Gallium[0]
+      (Clubs) /subscription/mine/member STUB
+warn: Gallium[0]
+      (Clubs) /subscription/details/{{id}} STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/itemWishlists/v1/wishlist/me STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (Clubs) /subscription/mine/member STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (API) /api/inventions/v2/search STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 21
+info: Gallium[0]
+      {"type":1,"invocationId":"4","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v3/giftdropstore/3 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (Rooms) /rooms/{{roomId}}/playerdata/me STUB
+warn: Gallium[0]
+      (API) /api/keepsakes/rooms/{{roomId}} STUB
+warn: Gallium[0]
+      (API) /api/keepsakes/categories STUB
+warn: Gallium[0]
+      (econ) /api/roomkeys/v1/room STUB
+warn: Gallium[0]
+      (API) /api/inventions/v2/mine STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (API) /api/rooms/v1/verifyRole STUB
+info: Gallium[0]
+      Adding setting MakerPen_TubeHeightScale_V2 with value 1
+info: Gallium[0]
+      Adding setting MakerPen_TubeRingPoints_V2 with value 10
+info: Gallium[0]
+      Adding setting MakerPen_RRUI_ToolsPersistentData with value {"localPosition":{"x":0.0,"y":0.0,"z":0.0},"localRotationAngles":{"x":0.0,"y":0.0,"z":0.0},"localUniformScale":0.0,"isVisible":false,"vrAdaptiveScrollbarPrefersRightSide":false}
+info: Gallium[0]
+      Adding setting MakerPen_RRUI_PalettePersistentData with value {"localPosition":{"x":0.0,"y":0.0,"z":0.0},"localRotationAngles":{"x":0.0,"y":0.0,"z":0.0},"localUniformScale":0.0,"isVisible":false,"vrAdaptiveScrollbarPrefersRightSide":false}
+info: Gallium[0]
+      Adding setting MakerPen_RRUI_ConfigPersistentData with value {"localPosition":{"x":0.0,"y":0.0,"z":0.0},"localRotationAngles":{"x":0.0,"y":0.0,"z":0.0},"localUniformScale":0.0,"isVisible":false,"vrAdaptiveScrollbarPrefersRightSide":false}
+info: Gallium[0]
+      Adding setting MakerPen_RRUI_LoggingPersistentData with value {"localPosition":{"x":0.0,"y":0.0,"z":0.0},"localRotationAngles":{"x":0.0,"y":0.0,"z":0.0},"localUniformScale":0.0,"isVisible":false,"vrAdaptiveScrollbarPrefersRightSide":false}
+info: Gallium[0]
+      Adding setting MakerPen_RRUI_MorePersistentData with value {"localPosition":{"x":0.0,"y":0.0,"z":0.0},"localRotationAngles":{"x":0.0,"y":0.0,"z":0.0},"localUniformScale":0.0,"isVisible":false,"vrAdaptiveScrollbarPrefersRightSide":false}
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (API) /api/inventions/v2/search STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+fail: Microsoft.AspNetCore.Server.Kestrel[13]
+      Connection id "0HNQEGL1AF87A", Request id "0HNQEGL1AF87A:00000001": An unhandled exception was thrown by the application.
+      System.Net.WebSockets.WebSocketException (0x80004005): The remote party closed the WebSocket connection without completing the close handshake.
+         at System.Net.WebSockets.ManagedWebSocket.ThrowEOFUnexpected()
+         at System.Net.WebSockets.ManagedWebSocket.EnsureBufferContainsAsync(Int32 minimumRequiredBytes, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.WebSockets.ManagedWebSocket.ReceiveAsyncPrivate[TResult](Memory`1 payloadBuffer, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+         at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+      --- End of stack trace from previous location ---
+         at asdfasdf.Notify.HandleConnection() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 71
+         at asdfasdf.Notify.InitNotify(HttpContext context, CancellationToken token, WebApplication wapp) in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 56
+         at asdfasdf.Notify.<>c__DisplayClass5_0.<<Init>b__1>d.MoveNext() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 43
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 22
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+info: Gallium[0]
+      Removing setting Growth.YIR.DistanceTraveled
+info: Gallium[0]
+      Adding setting Growth.YIR.DistanceTraveled with value 483.478027
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"3","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (Rooms) /rooms/{{roomId}}/playerdata/me STUB
+fail: Microsoft.AspNetCore.Server.Kestrel[13]
+      Connection id "0HNQEGL1AF8A3", Request id "0HNQEGL1AF8A3:00000001": An unhandled exception was thrown by the application.
+      System.Net.WebSockets.WebSocketException (0x80004005): The remote party closed the WebSocket connection without completing the close handshake.
+         at System.Net.WebSockets.ManagedWebSocket.ThrowEOFUnexpected()
+         at System.Net.WebSockets.ManagedWebSocket.EnsureBufferContainsAsync(Int32 minimumRequiredBytes, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.WebSockets.ManagedWebSocket.ReceiveAsyncPrivate[TResult](Memory`1 payloadBuffer, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+         at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+      --- End of stack trace from previous location ---
+         at asdfasdf.Notify.HandleConnection() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 71
+         at asdfasdf.Notify.InitNotify(HttpContext context, CancellationToken token, WebApplication wapp) in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 56
+         at asdfasdf.Notify.<>c__DisplayClass5_0.<<Init>b__1>d.MoveNext() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 43
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 23
+info: Gallium[0]
+      {"type":1,"invocationId":"3","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/itemWishlists/v1/wishlist/me STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+warn: Gallium[0]
+      (Rooms) /rooms/hot STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 24
+info: Gallium[0]
+      {"type":1,"invocationId":"4","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (Rooms) /rooms/base STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 25
+info: Gallium[0]
+      {"type":1,"invocationId":"5","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (Rooms) /rooms/{{roomId}}/playerdata/me STUB
+warn: Gallium[0]
+      (API) /api/keepsakes/rooms/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomkeys/v1/room STUB
+warn: Gallium[0]
+      (Rooms) /rooms/{{id}}/interactionby/me STUB
+warn: Gallium[0]
+      (API) /api/inventions/v1/room STUB
+warn: Gallium[0]
+      (API) /api/rooms/v1/verifyRole STUB
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+warn: Gallium[0]
+      (API) /api/inventions/v2/search STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 26
+info: Gallium[0]
+      Removing setting Growth.YIR.DistanceTraveled
+info: Gallium[0]
+      Adding setting Growth.YIR.DistanceTraveled with value 486.183167
+info: Gallium[0]
+      {"type":1,"invocationId":"6","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (econ) /api/storefronts/v4/balance/500 STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 27
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":1,"invocationId":"7","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+fail: Microsoft.AspNetCore.Server.Kestrel[13]
+      Connection id "0HNQEGL1AF8AC", Request id "0HNQEGL1AF8AC:00000001": An unhandled exception was thrown by the application.
+      System.Net.WebSockets.WebSocketException (0x80004005): The remote party closed the WebSocket connection without completing the close handshake.
+         at System.Net.WebSockets.ManagedWebSocket.ThrowEOFUnexpected()
+         at System.Net.WebSockets.ManagedWebSocket.EnsureBufferContainsAsync(Int32 minimumRequiredBytes, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.WebSockets.ManagedWebSocket.ReceiveAsyncPrivate[TResult](Memory`1 payloadBuffer, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+         at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+      --- End of stack trace from previous location ---
+         at asdfasdf.Notify.HandleConnection() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 71
+         at asdfasdf.Notify.InitNotify(HttpContext context, CancellationToken token, WebApplication wapp) in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 56
+         at asdfasdf.Notify.<>c__DisplayClass5_0.<<Init>b__1>d.MoveNext() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 43
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 28
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":1,"invocationId":"3","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 29
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}} STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/currencies STUB
+warn: Gallium[0]
+      (econ) /api/roomcurrencies/v1/getAllBalances STUB
+warn: Gallium[0]
+      /api/roomconsumables/v1/roomConsumable/room/{{roomId}}/me STUB
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+fail: Microsoft.AspNetCore.Server.Kestrel[13]
+      Connection id "0HNQEGL1AF8C1", Request id "0HNQEGL1AF8C1:00000001": An unhandled exception was thrown by the application.
+      System.Net.WebSockets.WebSocketException (0x80004005): The remote party closed the WebSocket connection without completing the close handshake.
+         at System.Net.WebSockets.ManagedWebSocket.ThrowEOFUnexpected()
+         at System.Net.WebSockets.ManagedWebSocket.EnsureBufferContainsAsync(Int32 minimumRequiredBytes, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.WebSockets.ManagedWebSocket.ReceiveAsyncPrivate[TResult](Memory`1 payloadBuffer, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+         at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+      --- End of stack trace from previous location ---
+         at asdfasdf.Notify.HandleConnection() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 71
+         at asdfasdf.Notify.InitNotify(HttpContext context, CancellationToken token, WebApplication wapp) in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 56
+         at asdfasdf.Notify.<>c__DisplayClass5_0.<<Init>b__1>d.MoveNext() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 43
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+fail: Microsoft.AspNetCore.Server.Kestrel[13]
+      Connection id "0HNQEGL1AF8CC", Request id "0HNQEGL1AF8CC:00000001": An unhandled exception was thrown by the application.
+      System.Net.WebSockets.WebSocketException (0x80004005): The remote party closed the WebSocket connection without completing the close handshake.
+         at System.Net.WebSockets.ManagedWebSocket.ThrowEOFUnexpected()
+         at System.Net.WebSockets.ManagedWebSocket.EnsureBufferContainsAsync(Int32 minimumRequiredBytes, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.WebSockets.ManagedWebSocket.ReceiveAsyncPrivate[TResult](Memory`1 payloadBuffer, CancellationToken cancellationToken)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+         at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+      --- End of stack trace from previous location ---
+         at asdfasdf.Notify.HandleConnection() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 71
+         at asdfasdf.Notify.InitNotify(HttpContext context, CancellationToken token, WebApplication wapp) in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 56
+         at asdfasdf.Notify.<>c__DisplayClass5_0.<<Init>b__1>d.MoveNext() in C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\Notify.cs:line 43
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.HttpProtocol.ProcessRequests[TContext](IHttpApplication`1 application)
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      Removing setting MakerPenSessionCount
+info: Gallium[0]
+      Adding setting MakerPenSessionCount with value 30
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":1,"invocationId":"3","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
