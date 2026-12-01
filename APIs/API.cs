@@ -415,6 +415,21 @@ public static class API
             return "[]";
         });
 
+        // Client startup content check (JIOLHKHONPM) requests /sigs/{buildId}
+        // against the API origin. The reference server answers every build
+        // with the same fixed signature; without it the client logs
+        // "File check failed ... Dowload failed: An error occurred".
+        app.MapGet("/sigs/{buildId}", (string buildId, HttpRequest request) =>
+        {
+            request.HttpContext.Response.Headers.CacheControl = "public, max-age=3600";
+            return Results.Content("p1", "text/plain");
+        });
+        app.MapGet("/cdn/sigs/{buildId}", (string buildId, HttpRequest request) =>
+        {
+            request.HttpContext.Response.Headers.CacheControl = "public, max-age=3600";
+            return Results.Content("p1", "text/plain");
+        });
+
         app.MapGet("/api/communityboard/v2/current", () =>
         {
             return File.ReadAllText("communityboard.json");

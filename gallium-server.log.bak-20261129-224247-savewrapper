@@ -1,0 +1,254 @@
+info: Gallium[0]
+      Gallium/GalNet backend ready on http://127.0.0.1:2059 (public entry https://ember.tail298318.ts.net)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:2059
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\dubzy\Documents\GitHub\Ember2023FINALE
+info: Gallium[0]
+      VersionCheck: 20230405_prod p=0 (GalNet accepts 2023-04 builds)
+info: Gallium[0]
+      VersionCheck: 20230405_prod p=0 (GalNet accepts 2023-04 builds)
+info: Gallium[0]
+      VersionCheck: 20230405_prod p=0 (GalNet accepts 2023-04 builds)
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+warn: Gallium[0]
+      (Chat) /thread STUB
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk

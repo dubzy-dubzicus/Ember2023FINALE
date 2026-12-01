@@ -75,6 +75,13 @@ public static class Econ
         app.MapGet("/api/avatar/v4/items", () => File.ReadAllText("avataritems.json"));
         app.MapGet("/api/avatar/v1/defaultbaseavataritems", () => File.ReadAllText("defaultbaseavataritems.json"));
 
+        // Read-only store views. No catalogue exists on this server; return an
+        // empty list so the palette Store row renders instead of failing on a
+        // 404 and blanking the grid.
+        app.MapGet("/api/catalog/v1/all", () => Results.Json(Array.Empty<object>()));
+        app.MapGet("/api/ugcPurchasables", () => Results.Json(Array.Empty<object>()));
+        app.MapGet("/api/ugcPurchasables/v1/items/bulk", () => Results.Json(Array.Empty<object>()));
+
         app.MapGet("/api/storefronts/v4/balance/{type}", (int type) =>
         {
             app.Logger.LogWarning("(econ) /api/storefronts/v4/balance/500 STUB");

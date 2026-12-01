@@ -1,6 +1,10 @@
 {
   "Files": [
     {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\47715e62-962c-4eb6-82cf-f30b248ccd93.jpg",
+      "PackagePath": "staticwebassets\\47715e62-962c-4eb6-82cf-f30b248ccd93.jpg"
+    },
+    {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\4cf9fa80-c3dc-470c-90df-87caa95de11f.jpg",
       "PackagePath": "staticwebassets\\4cf9fa80-c3dc-470c-90df-87caa95de11f.jpg"
     },
@@ -143,6 +147,10 @@
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\a74ba9fa-cb80-4659-a61e-5068526435cf.jpg",
       "PackagePath": "staticwebassets\\a74ba9fa-cb80-4659-a61e-5068526435cf.jpg"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\c00dd3ed-d621-48da-b0c9-d1ca7c533a15.jpg",
+      "PackagePath": "staticwebassets\\c00dd3ed-d621-48da-b0c9-d1ca7c533a15.jpg"
     },
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\config\\1b057e6e-979d-4f30-8856-a386f77c90da",
@@ -313,8 +321,16 @@
       "PackagePath": "staticwebassets\\room.bak-20261125-234000-rro-downgrade\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room"
     },
     {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-15f7dea4-881e-43c4-9582-b1974173ba21.room",
+      "PackagePath": "staticwebassets\\room\\2-15f7dea4-881e-43c4-9582-b1974173ba21.room"
+    },
+    {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room",
       "PackagePath": "staticwebassets\\room\\2-756bf8f1-ffce-44db-bd9f-c6da457bb9ce.room"
+    },
+    {
+      "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-d4a0214b-3270-4f8d-a583-c3c12768ef1c.room",
+      "PackagePath": "staticwebassets\\room\\2-d4a0214b-3270-4f8d-a583-c3c12768ef1c.room"
     },
     {
       "Id": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\room\\2-ee0519af-0dd4-456b-a064-3f954191cdb0.room",

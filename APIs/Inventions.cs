@@ -14,6 +14,7 @@ public static class Inventions
     private const string BasePath = "api/inventions";
     private const long FirstInventionId = 5012352472715840656;
     private const int PublishPermission = 100;
+    private const int GeneralUsePermission = 20;
 
     private static readonly object StoreLock = new();
     private static readonly string StoreDirectory = "ServerData/Inventions";
@@ -59,6 +60,29 @@ public static class Inventions
         app.MapGet("/api/inventions/v1/version", HandleVersion);
         app.MapGet("/api/inventions/v1/fulllineageowner", HandleFullLineageOwner);
 
+        // The 2023 Maker Pen details screen fetches the invention it is about
+        // to preview/spawn through /v1/personaldetails/{id}. Without the route
+        // it fell through to the 404 catch-all, the screen logged
+        // "Failed to get personal invention details" and the preview stayed
+        // blank even though the record and blob existed.
+        app.MapGet("/api/inventions/v1/personaldetails/{inventionId:long}",
+            (HttpRequest request, long inventionId) => HandlePersonalDetails(request, inventionId));
+        app.MapGet("/api/inventions/v2/personaldetails/{inventionId:long}",
+            (HttpRequest request, long inventionId) => HandlePersonalDetails(request, inventionId));
+        app.MapGet("/api/inventions/v1/personaldetails",
+            (HttpRequest request) => HandlePersonalDetails(request, GetLongQuery(request, "inventionId", "id")));
+        app.MapGet("/api/inventions/v2/personaldetails",
+            (HttpRequest request) => HandlePersonalDetails(request, GetLongQuery(request, "inventionId", "id")));
+
+        // Same record, alternate read paths the client probes while opening the
+        // details/palette UI.
+        app.MapGet("/api/inventions/v1/get",
+            (HttpRequest request) => HandleDetails(request));
+        app.MapGet("/api/inventions/v2/get",
+            (HttpRequest request) => HandleDetails(request));
+        app.MapGet("/api/inventions/v1", (HttpRequest request) => HandleDetails(request));
+        app.MapGet("/api/inventions/v2", (HttpRequest request) => HandleDetails(request));
+
         // Read-only helpers the 2023 client probes while opening the maker UI.
         app.MapGet("/api/inventions/v1/tagfilters", () => Results.Json(new[]
         {
@@ -74,9 +98,66 @@ public static class Inventions
         }).DisableAntiforgery();
 
         // Recreations share the invention store but have a separate read path.
+        //
+        // The Maker Pen palette fetches the saved recreation with GET on open.
+        // When this route is missing the request 404s, the palette search model
+        // receives null and throws, leaving every tab's grid blank (Shapes,
+        // Swatches, Props, Inventions, Circuits). An empty object is the
+        // correct answer for a player who has never saved a recreation.
+        app.MapGet("/api/avatar/v3/recreation", () => Results.Json(new Dictionary<string, object>()));
         app.MapGet("/api/recreations/v1/save", () => Results.Json(new Dictionary<string, object>()));
         app.MapGet("/api/inventions/v1/upload", () => Results.Json(new Dictionary<string, object>()));
         app.MapMethods("/api/inventions/v1/upload", new[] { "POST", "PUT" }, HandleSave).DisableAntiforgery();
+
+        // Invention blobs.
+        //
+        // The 2023 client builds the download URL as {CDN}/invention/{blobName},
+        // but POST /upload writes the blob under wwwroot/room. Static files only
+        // exposes that as /room/{blobName}, so the invention download 404'd and
+        // both the spawn and the pre-spawn preview failed. Serve the room blobs
+        // from the invention paths the client actually asks for.
+        app.MapGet("/invention/{**filePath}", (string filePath) => ServeBlob(filePath));
+        app.MapGet("/cdn/invention/{**filePath}", (string filePath) => ServeBlob(filePath));
+    }
+
+    private static IResult ServeBlob(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            return Results.NotFound();
+        }
+
+        string normalized = filePath.Replace('\\', '/').TrimStart('/');
+        if (normalized.Contains("..", StringComparison.Ordinal) || Path.IsPathRooted(normalized))
+        {
+            return Results.BadRequest();
+        }
+
+        // The client never asks for nested paths today, but tolerate the
+        // room/invention prefix some builds used and keep the lookup inside a
+        // fixed set of blob roots.
+        string name = Path.GetFileName(normalized);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return Results.NotFound();
+        }
+
+        foreach (string root in new[] { "wwwroot/room", "wwwroot/invention", "wwwroot/cdn/invention", "wwwroot/cdn/room" })
+        {
+            string rootFull = Path.GetFullPath(root);
+            string candidate = Path.GetFullPath(Path.Combine(rootFull, name));
+            if (!candidate.StartsWith(rootFull + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (File.Exists(candidate))
+            {
+                return Results.File(candidate, "application/octet-stream", enableRangeProcessing: true);
+            }
+        }
+
+        return Results.NotFound();
     }
 
     private static long GetPlayerId(HttpRequest request)
@@ -297,6 +378,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
+            Console.WriteLine("(Inventions) save rejected: missing or invalid Authorization token");
             return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
         }
 
@@ -308,6 +390,7 @@ public static class Inventions
 
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(blobName))
         {
+            Console.WriteLine($"(Inventions) save rejected: invalid params (player={playerId}, name='{name}', blob='{blobName}')");
             return Results.Json(new { MFCGPPKIGPL = 1 });
         }
 
@@ -365,12 +448,18 @@ public static class Inventions
         return Results.Json(SaveResponse(invention, version));
     }
 
+    // ODJINNOKCFA is deserialised through the client's readable-name DTO
+    // resolver, not the obfuscated field names used by the MJECFNEOIDO list
+    // payloads. Returning the obfuscated names here leaves ALIAEDKFHHK null,
+    // which makes the Maker Pen surface "Failure_Generic" even though the
+    // invention was persisted. These are the same keys the 2023 server build
+    // used for SaveInventionResponse.
     private static object SaveResponse(InventionRecord invention, InventionVersionRecord version)
-        => new Dictionary<string, object?>
+        => new
         {
-            ["MFCGPPKIGPL"] = 0,
-            ["ALIAEDKFHHK"] = Summary(invention),
-            ["PFKFBEIOCFD"] = VersionWire(invention, version)
+            Status = 0,
+            Invention = InventionData(invention),
+            InventionVersion = VersionData(version)
         };
 
     // MJECFNEOIDO. The client's Utf8json deserialiser rejects unknown keys, so
@@ -419,17 +508,44 @@ public static class Inventions
         };
 
     private static object VersionData(InventionVersionRecord version)
-        => new
+    {
+        long blobSize = BlobSize(version.BlobName);
+        string blobUrl = InventionBlobUrl(version.BlobName);
+        int versionNumber = Math.Max(1, version.VersionNumber);
+
+        return new
         {
-            version.BlobName,
-            version.ChipsCost,
-            version.CloudVariablesCost,
-            version.InstantiationCost,
-            version.InventionId,
-            version.LightsCost,
-            version.ReplicationId,
-            version.VersionNumber
+            InventionId = version.InventionId,
+            Id = version.InventionId,
+            ReplicationId = version.ReplicationId,
+            VersionNumber = versionNumber,
+            Version = versionNumber,
+            InventionVersionId = version.InventionId,
+            VersionId = version.InventionId,
+            BlobName = version.BlobName,
+            DataBlob = version.BlobName,
+            DataBlobName = version.BlobName,
+            DataBlobPath = string.IsNullOrEmpty(version.BlobName) ? string.Empty : "invention/" + version.BlobName,
+            ObjectDataFilename = version.BlobName,
+            BlobHash = string.Empty,
+            DataBlobHash = string.Empty,
+            BlobSize = blobSize,
+            DataBlobSize = blobSize,
+            BlobUrl = blobUrl,
+            DownloadUrl = blobUrl,
+            InstantiationCost = version.InstantiationCost,
+            LightsCost = version.LightsCost,
+            ChipsCost = version.ChipsCost,
+            CloudVariablesCost = version.CloudVariablesCost,
+            AiCost = version.AiCost,
+            CanSpawn = !string.IsNullOrEmpty(version.BlobName)
         };
+    }
+
+    private static string InventionBlobUrl(string blobName)
+        => string.IsNullOrWhiteSpace(blobName)
+            ? string.Empty
+            : "/cdn/invention/" + Path.GetFileName(blobName);
 
     private static object InventionData(InventionRecord invention)
         => new
@@ -895,16 +1011,202 @@ public static class Inventions
 
     private static IResult HandleDetails(HttpRequest request)
     {
-        var invention = Find(LoadStore(), GetLongQuery(request, "inventionId", "id"));
+        var store = LoadStore();
+        var invention = Find(store, GetLongQuery(request, "inventionId", "id"));
         if (invention == null)
         {
             return Results.NotFound();
         }
 
-        return Results.Json(new
+        var payload = InventionPayload(invention);
+        payload["Tags"] = TagList(invention);
+        return Results.Json(payload);
+    }
+
+    // Response for /v1|v2/personaldetails/{id}. The 2023 details screen reads
+    // both the readable invention fields and the nested Value/Invention object
+    // (the same readable shape the save response already uses successfully), so
+    // emit the readable projection at the top level and under both nested keys.
+    // Unknown keys are ignored by the client's deserialiser, which lets a
+    // single payload satisfy the readable and obfuscated contracts.
+    private static IResult HandlePersonalDetails(HttpRequest request, long inventionId)
+    {
+        var store = LoadStore();
+        var invention = Find(store, inventionId);
+        if (invention == null)
         {
-            Tags = invention.Tags.Select(tag => new { Tag = tag, Type = 1 }).ToList()
-        });
+            return Results.NotFound(new { Success = false, Error = "invention_not_found" });
+        }
+
+        long playerId = GetPlayerId(request);
+        bool isCreator = playerId > 0 && invention.CreatorPlayerId == playerId;
+
+        InventionVersionRecord? version = CurrentVersion(invention);
+        string blobName = version?.BlobName ?? string.Empty;
+        string blobUrl = InventionBlobUrl(blobName);
+        object? clientVersion = version == null ? null : VersionData(version);
+        object client = InventionPayload(invention);
+
+        // Wrapper shape matches the proven reference: readable permission and
+        // version fields, the nested readable invention object under both
+        // Value and Invention, and the blob metadata the preview downloads
+        // before spawning. Extra keys are ignored by the client's
+        // deserialiser, so the same payload also stays useful to the wire DTO.
+        var payload = new Dictionary<string, object?>
+        {
+            ["InventionId"] = invention.InventionId,
+            ["Id"] = invention.InventionId,
+            ["IsCreator"] = isCreator,
+            ["IsOwner"] = isCreator,
+            ["IsSaved"] = isCreator,
+            ["CanEdit"] = isCreator,
+            ["CanDelete"] = isCreator,
+            ["CanSpawn"] = version != null,
+            ["Cheered"] = false,
+            ["IsCheered"] = false,
+            ["CheerCount"] = invention.CheerCount,
+            ["IsPublished"] = invention.IsPublished,
+            ["Version"] = Math.Max(1, invention.CurrentVersionNumber),
+            ["DataBlob"] = blobName,
+            ["DataBlobName"] = blobName,
+            ["DataBlobPath"] = string.IsNullOrEmpty(blobName) ? string.Empty : "invention/" + blobName,
+            ["Filename"] = blobName,
+            ["ObjectDataFilename"] = blobName,
+            ["DataBlobHash"] = string.Empty,
+            ["DataBlobSize"] = BlobSize(blobName),
+            ["DataBlobUrl"] = blobUrl,
+            ["BlobUrl"] = blobUrl,
+            ["DownloadUrl"] = blobUrl,
+            ["CurrentVersion"] = clientVersion,
+            ["InventionVersion"] = clientVersion,
+            ["LatestVersion"] = clientVersion,
+            ["Value"] = client,
+            ["Invention"] = client
+        };
+
+        // Obfuscated MJECFNEOIDO/JBOFDIJGPBG fields, for clients that map the
+        // invention through the wire DTO instead of the readable projection.
+        foreach (var pair in Summary(invention))
+        {
+            payload.TryAdd(pair.Key, pair.Value);
+        }
+
+        if (version != null)
+        {
+            foreach (var pair in VersionWire(invention, version))
+            {
+                payload.TryAdd(pair.Key, pair.Value);
+            }
+        }
+
+        return Results.Json(payload);
+    }
+
+    private static InventionVersionRecord? CurrentVersion(InventionRecord invention)
+        => invention.Versions.FirstOrDefault(v => v.VersionNumber == Math.Max(1, invention.CurrentVersionNumber))
+           ?? invention.Versions.OrderByDescending(v => v.VersionNumber).FirstOrDefault();
+
+    private static List<object> TagList(InventionRecord invention)
+        => invention.Tags.Select(tag => (object)new { Tag = tag, Type = 1 }).ToList();
+
+    // Readable invention projection. Mirrors the save-response invention object
+    // so a details/preview payload can never disagree with what was saved.
+    private static Dictionary<string, object?> InventionPayload(InventionRecord invention)
+    {
+        InventionVersionRecord? version = CurrentVersion(invention);
+        string blobName = version?.BlobName ?? string.Empty;
+
+        long blobSize = BlobSize(blobName);
+        string blobUrl = InventionBlobUrl(blobName);
+        object? clientVersion = version == null ? null : VersionData(version);
+        int versionNumber = Math.Max(1, invention.CurrentVersionNumber);
+
+        return new Dictionary<string, object?>
+        {
+            ["InventionId"] = invention.InventionId,
+            ["Id"] = invention.InventionId,
+            ["ReplicationId"] = invention.ReplicationId,
+            ["Name"] = invention.Name,
+            ["InventionName"] = invention.Name,
+            ["Description"] = invention.Description,
+            ["CreatorAccountId"] = invention.CreatorPlayerId,
+            ["CreatorPlayerId"] = invention.CreatorPlayerId,
+            ["CreatorId"] = invention.CreatorPlayerId,
+            ["CreatorPermission"] = PublishPermission,
+            ["GeneralPermission"] = GeneralUsePermission,
+            ["RoomId"] = invention.CreationRoomId,
+            ["CreationRoomId"] = invention.CreationRoomId,
+            ["ImageName"] = invention.ImageName,
+            ["Image"] = invention.ImageName,
+            ["PreviewImageName"] = invention.ImageName,
+            ["DataBlob"] = blobName,
+            ["DataBlobName"] = blobName,
+            ["DataBlobPath"] = string.IsNullOrEmpty(blobName) ? string.Empty : "invention/" + blobName,
+            ["Filename"] = blobName,
+            ["ObjectDataFilename"] = blobName,
+            ["ObjectDataBlob"] = blobName,
+            ["DataBlobHash"] = string.Empty,
+            ["ObjectDataBlobHash"] = string.Empty,
+            ["BlobHash"] = string.Empty,
+            ["DataBlobSize"] = blobSize,
+            ["BlobSize"] = blobSize,
+            ["DataBlobUrl"] = blobUrl,
+            ["BlobUrl"] = blobUrl,
+            ["DownloadUrl"] = blobUrl,
+            ["HasValidObjects"] = version != null,
+            ["InstantiationCost"] = version?.InstantiationCost ?? invention.InstantiationCost,
+            ["LightsCost"] = version?.LightsCost ?? invention.LightsCost,
+            ["ChipsCost"] = version?.ChipsCost ?? invention.ChipsCost,
+            ["CloudVariablesCost"] = version?.CloudVariablesCost ?? invention.CloudVariablesCost,
+            ["AiCost"] = version?.AiCost ?? invention.AiCost,
+            ["Price"] = invention.Price,
+            ["CheerCount"] = invention.CheerCount,
+            ["NumDownloads"] = invention.NumDownloads,
+            ["NumPlayersHaveUsedInRoom"] = invention.NumPlayersHaveUsedInRoom,
+            ["Uses"] = invention.NumDownloads,
+            ["IsPublished"] = invention.IsPublished,
+            ["Published"] = invention.IsPublished,
+            ["IsFeatured"] = false,
+            ["Accessibility"] = 1,
+            ["IsAGInvention"] = invention.IsAGInvention,
+            ["IsCertifiedInvention"] = invention.IsCertifiedInvention,
+            ["AllowTrial"] = invention.AllowTrial,
+            ["HideFromPlayer"] = invention.HideFromPlayer,
+            ["CurrentVersionNumber"] = versionNumber,
+            ["Version"] = versionNumber,
+            ["CurrentVersion"] = clientVersion,
+            ["InventionVersion"] = clientVersion,
+            ["LatestVersion"] = clientVersion,
+            ["CanSpawn"] = version != null,
+            ["Tags"] = invention.Tags,
+            ["TagNames"] = invention.Tags,
+            ["ReferencedInventions"] = invention.ReferencedInventions,
+            ["ReferencedInventionIds"] = invention.ReferencedInventions,
+            ["CreatedAt"] = invention.CreatedAt.ToString("O"),
+            ["CreationDate"] = invention.CreatedAt.ToString("O"),
+            ["FirstPublishedAt"] = invention.CreatedAt.ToString("O"),
+            ["ModifiedAt"] = invention.ModifiedAt.ToString("O"),
+            ["UpdatedAt"] = invention.ModifiedAt.ToString("O"),
+            ["LastUpdated"] = invention.ModifiedAt.ToString("O")
+        };
+    }
+
+    private static long BlobSize(string blobName)
+    {
+        if (string.IsNullOrWhiteSpace(blobName))
+        {
+            return 0;
+        }
+
+        try
+        {
+            string candidate = Path.Combine("wwwroot/room", Path.GetFileName(blobName));
+            return File.Exists(candidate) ? new FileInfo(candidate).Length : 0;
+        }
+        catch (IOException)
+        {
+            return 0;
+        }
     }
 
     private static async Task<IResult> HandleBatch(HttpRequest request)

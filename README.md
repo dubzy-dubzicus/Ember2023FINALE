@@ -55,13 +55,15 @@ Gallium process; never stop or restart Rec Room or Photon from automation.
 The 2023 client uploads the invention blob via `POST /upload` (which writes to
 `wwwroot/room`) and then calls `POST /api/inventions/v6/save` with the returned
 filename. Gallium persists the metadata in `ServerData/Inventions/inventions.json`
-(with a `.bak` copy) and returns the client's `ODJINNOKCFA` wrapper:
+(with a `.bak` copy). The save response uses the readable `SaveInventionResponse`
+keys the client's DTO resolver expects; list endpoints still use the obfuscated
+`MJECFNEOIDO` keys:
 
 ```json
 {
-  "MFCGPPKIGPL": 0,
-  "ALIAEDKFHHK": { "...": "MJECFNEOIDO summary (obfuscated keys)" },
-  "PFKFBEIOCFD": { "...": "JBOFDIJGPBG version (obfuscated keys)" }
+  "Status": 0,
+  "Invention": { "InventionId": 5012352472715840658, "Name": "..." },
+  "InventionVersion": { "BlobName": "2-....room", "VersionNumber": 1 }
 }
 ```
 
@@ -69,6 +71,15 @@ Save/add-version/update/publish/delete routes require a valid logged-in token an
 reject sentinel or no-Meta identities. Read routes cover `v2/mine`, `v2/search`,
 `v1/featured`, `v1/details`, `v2/batch`, `v1/versions`, `v1/room`, `v1/tagfilters`,
 `v1/dormskinsfromids`, plus recreation aliases.
+
+Spawn and preview need two extra read paths the client builds itself:
+
+- `GET /invention/{blob}.room` (and `/cdn/invention/{blob}.room`) serves the blob
+  saved under `wwwroot/room`.
+- `GET /api/inventions/v1/personaldetails/{inventionId}` (plus `/v2`, query and
+  `v1/get` aliases) returns the readable invention projection with the nested
+  `Invention`/`Value` objects and the obfuscated wire keys, so the details screen
+  can render the preview before spawning.
 
 ## Rooms and photos
 

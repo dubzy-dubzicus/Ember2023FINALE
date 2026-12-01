@@ -1,6 +1,7 @@
 using System.Text.Json;
 using asdfasdf;
 using asdfasdf.APIs;
+using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using JsonOptions = Microsoft.AspNetCore.Http.Json.JsonOptions;
 
@@ -23,7 +24,12 @@ builder.WebHost.ConfigureKestrel((context, options) =>
     });
 });
 
-builder.Services.AddHttpLogging(logging => { });
+builder.Services.AddHttpLogging(logging =>
+{
+    // Log method, path, query and status so a missing or failing client
+    // endpoint is visible in gallium-server.log on the next repro.
+    logging.LoggingFields = HttpLoggingFields.RequestProperties | HttpLoggingFields.ResponseStatusCode;
+});
 builder.Services.AddLogging();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
