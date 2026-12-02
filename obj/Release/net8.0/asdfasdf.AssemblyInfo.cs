@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gallium")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a534cf7cc2d4058ebb2421846d2c13b62874065")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb03eee0fa57ce6e48ea71fac0a40f4e20e0f6e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gallium")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gallium")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

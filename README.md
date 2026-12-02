@@ -55,9 +55,10 @@ Gallium process; never stop or restart Rec Room or Photon from automation.
 The 2023 client uploads the invention blob via `POST /upload` (which writes to
 `wwwroot/room`) and then calls `POST /api/inventions/v6/save` with the returned
 filename. Gallium persists the metadata in `ServerData/Inventions/inventions.json`
-(with a `.bak` copy). The save response uses the readable `SaveInventionResponse`
-keys the client's DTO resolver expects; list endpoints still use the obfuscated
-`MJECFNEOIDO` keys:
+(with a `.bak` copy). Every invention response uses readable wire keys only —
+the obfuscated member names (`MFCGPPKIGPL`, `ALIAEDKFHHK`, …) are C# identifiers
+from the decompile, never JSON keys; emitting them made the client parse fail
+(null lists, blank Maker Pen palette):
 
 ```json
 {
@@ -78,7 +79,7 @@ Spawn and preview need two extra read paths the client builds itself:
   saved under `wwwroot/room`.
 - `GET /api/inventions/v1/personaldetails/{inventionId}` (plus `/v2`, query and
   `v1/get` aliases) returns the readable invention projection with the nested
-  `Invention`/`Value` objects and the obfuscated wire keys, so the details screen
+  `Invention`/`Value` objects, so the details screen
   can render the preview before spawning.
 
 ## Rooms and photos
@@ -116,7 +117,8 @@ values must be rejected with HTTP 400.
 
 ## Notes
 
-- JSON serialization uses `PropertyNamingPolicy = null`, so obfuscated client keys are
-  emitted verbatim. `ApiResponse` uses lowercase `error`/`success`/`value`, while game
-  DTOs use camelCase or obfuscated names.
+- JSON serialization uses `PropertyNamingPolicy = null`, so keys are emitted
+  verbatim as written. Invention/wire DTOs use readable names (the obfuscated
+  names in the decompile are member identifiers, not JSON keys); `ApiResponse`
+  uses lowercase `error`/`success`/`value`.
 - Changes are local/uncommitted unless explicitly committed.

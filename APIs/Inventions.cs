@@ -97,13 +97,10 @@ public static class Inventions
                 : Results.Json(new { success = false }, statusCode: 401);
         }).DisableAntiforgery();
 
-        // Recreations share the invention store but have a separate read path.
-        //
-        // The Maker Pen palette fetches the saved recreation with GET on open.
-        // When this route is missing the request 404s, the palette search model
-        // receives null and throws, leaving every tab's grid blank (Shapes,
-        // Swatches, Props, Inventions, Circuits). An empty object is the
-        // correct answer for a player who has never saved a recreation.
+        // Recreation stubs. The client never requests these routes (no
+        // "recreation" string exists in global-metadata), but they are kept as
+        // inert empty-object answers in case a build probes them; an empty
+        // object is the correct answer for a player with no saved recreation.
         app.MapGet("/api/avatar/v3/recreation", () => Results.Json(new Dictionary<string, object>()));
         app.MapGet("/api/recreations/v1/save", () => Results.Json(new Dictionary<string, object>()));
         app.MapGet("/api/inventions/v1/upload", () => Results.Json(new Dictionary<string, object>()));
@@ -379,7 +376,7 @@ public static class Inventions
         if (playerId <= 0)
         {
             Console.WriteLine("(Inventions) save rejected: missing or invalid Authorization token");
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -391,7 +388,7 @@ public static class Inventions
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(blobName))
         {
             Console.WriteLine($"(Inventions) save rejected: invalid params (player={playerId}, name='{name}', blob='{blobName}')");
-            return Results.Json(new { MFCGPPKIGPL = 1 });
+            return Results.Json(new { Status = 1 });
         }
 
         var store = LoadStore();
@@ -448,12 +445,12 @@ public static class Inventions
         return Results.Json(SaveResponse(invention, version));
     }
 
-    // ODJINNOKCFA is deserialised through the client's readable-name DTO
-    // resolver, not the obfuscated field names used by the MJECFNEOIDO list
-    // payloads. Returning the obfuscated names here leaves ALIAEDKFHHK null,
-    // which makes the Maker Pen surface "Failure_Generic" even though the
-    // invention was persisted. These are the same keys the 2023 server build
-    // used for SaveInventionResponse.
+    // ODJINNOKCFA (SaveInventionResponse) deserialises through the client's
+    // readable-name DTO resolver: Status/Invention/InventionVersion. The
+    // obfuscated member names (MFCGPPKIGPL/ALIAEDKFHHK/HIEKKBNMHBF) are C#
+    // identifiers only, never wire keys — emitting them left Invention null
+    // and the Maker Pen surfaced "Failure_Generic" even though the invention
+    // was persisted. Readable-only applies to every response in this file.
     private static object SaveResponse(InventionRecord invention, InventionVersionRecord version)
         => new
         {
@@ -462,50 +459,14 @@ public static class Inventions
             InventionVersion = VersionData(version)
         };
 
-    // MJECFNEOIDO. The client's Utf8json deserialiser rejects unknown keys, so
-    // these obfuscated names are the actual wire contract.
+    // MJECFNEOIDO list projection (v2/mine, v2/search, v1/featured, publish/
+    // unpublish). Readable-only: the obfuscated member names are C#
+    // identifiers, not wire keys — a list parsed with them came back null and
+    // the Maker Pen palette search model NRE'd on it. Delegates to the same
+    // readable projection the details path uses so a list item can never
+    // disagree with a details payload.
     private static Dictionary<string, object?> Summary(InventionRecord invention)
-        => new()
-        {
-            ["LCPICDGKEHG"] = invention.InventionId,
-            ["DNENADCLINF"] = invention.Name,
-            ["NPCGPCCHPEH"] = invention.CheerCount,
-            ["DBDKMHBCKAJ"] = invention.Description,
-            ["AHNNNHNHPIN"] = invention.ImageName,
-            ["HMEAENLFNFA"] = "RecRoomStudio",
-            ["BDHGPKKPPFB"] = invention.Price,
-            ["AKPOFCPIOMP"] = invention.IsAGInvention ? 1 : 0,
-            ["NBMKBINLCEA"] = invention.CreatedAt,
-            ["BCMJAHJKGFK"] = invention.ModifiedAt,
-            ["IMBEFNCKOKE"] = null,
-            ["BIAKFDECIKJ"] = null,
-            ["CJOGFJAHBAH"] = invention.CurrentVersionNumber,
-            ["JKGFIAAIKBO"] = invention.NumDownloads,
-            ["CMPCHOEIMFB"] = invention.NumPlayersHaveUsedInRoom,
-            ["CNAEHFOHMAH"] = invention.IsPublished ? 1 : 0,
-            ["IHENKDEJLPO"] = invention.IsCertifiedInvention ? 1 : 0,
-            ["FFGEGOAHOCG"] = invention.AllowTrial,
-            ["LGCPGBKHAGJ"] = invention.HideFromPlayer,
-            ["IHHMNNBPJPK"] = false,
-            ["IGHAPAJGJEL"] = null,
-            ["GDJOCHJNNPC"] = false
-        };
-
-    // JBOFDIJGPBG. The last two strings are the blob/replication pair used by
-    // the client's DFPEINLMLJH cache key.
-    private static Dictionary<string, object?> VersionWire(InventionRecord invention, InventionVersionRecord version)
-        => new()
-        {
-            ["LCPICDGKEHG"] = version.InventionId,
-            ["DNENADCLINF"] = invention.Name,
-            ["AOEOACAGLIG"] = version.VersionNumber,
-            ["LKECEMMKKAL"] = version.InstantiationCost,
-            ["NAKBLPFOMEC"] = version.LightsCost,
-            ["FKDKLIBKILC"] = version.ChipsCost,
-            ["FBBPMMIMMAF"] = version.CloudVariablesCost,
-            ["MNOPGIKMPGF"] = version.BlobName,
-            ["MDFONEACENH"] = version.ReplicationId
-        };
+        => InventionPayload(invention);
 
     private static object VersionData(InventionVersionRecord version)
     {
@@ -577,7 +538,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -588,17 +549,17 @@ public static class Inventions
         InventionRecord? invention = Find(store, inventionId);
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         if (string.IsNullOrWhiteSpace(blobName))
         {
-            return Results.Json(new { MFCGPPKIGPL = 1 });
+            return Results.Json(new { Status = 1 });
         }
 
         var version = new InventionVersionRecord
@@ -629,7 +590,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -638,12 +599,12 @@ public static class Inventions
         InventionRecord? invention = Find(store, inventionId);
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         invention.IsPublished = true;
@@ -652,8 +613,8 @@ public static class Inventions
 
         return Results.Json(new Dictionary<string, object?>
         {
-            ["MFCGPPKIGPL"] = 0,
-            ["ALIAEDKFHHK"] = Summary(invention)
+            ["Status"] = 0,
+            ["Invention"] = Summary(invention)
         });
     }
 
@@ -662,7 +623,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -671,12 +632,12 @@ public static class Inventions
         InventionRecord? invention = Find(store, inventionId);
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         invention.IsPublished = false;
@@ -685,8 +646,8 @@ public static class Inventions
 
         return Results.Json(new Dictionary<string, object?>
         {
-            ["MFCGPPKIGPL"] = 0,
-            ["ALIAEDKFHHK"] = Summary(invention)
+            ["Status"] = 0,
+            ["Invention"] = Summary(invention)
         });
     }
 
@@ -695,7 +656,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -704,12 +665,12 @@ public static class Inventions
         InventionRecord? invention = Find(store, inventionId);
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         string name = ReadString(body, "name", request.Query["name"].ToString());
@@ -822,7 +783,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -830,12 +791,12 @@ public static class Inventions
         InventionRecord? invention = Find(store, ReadLong(body, "inventionId", GetLongQuery(request, "inventionId", "id")));
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         if (ReadOptionalLong(request, body, "price", out long price))
@@ -845,7 +806,7 @@ public static class Inventions
             Persist(store);
         }
 
-        return Results.Json(new { MFCGPPKIGPL = 0, Invention = InventionData(invention) });
+        return Results.Json(new { Status = 0, Invention = InventionData(invention) });
     }
 
     private static async Task<IResult> HandleSetTags(HttpRequest request)
@@ -853,7 +814,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -903,7 +864,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -911,14 +872,14 @@ public static class Inventions
         InventionRecord? invention = Find(store, ReadLong(body, "inventionId", GetLongQuery(request, "inventionId", "id")));
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         bool cheer = ReadBool(body, "cheer", true);
         invention.CheerCount = Math.Max(0, invention.CheerCount + (cheer ? 1 : -1));
         Persist(store);
 
-        return Results.Json(new { MFCGPPKIGPL = 0, Invention = InventionData(invention) });
+        return Results.Json(new { Status = 0, Invention = InventionData(invention) });
     }
 
     private static async Task<IResult> HandleDelete(HttpRequest request)
@@ -926,7 +887,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         JsonElement? body = await ReadElementAsync(request);
@@ -935,12 +896,12 @@ public static class Inventions
         InventionRecord? invention = Find(store, inventionId);
         if (invention == null)
         {
-            return Results.Json(new { MFCGPPKIGPL = 7 });
+            return Results.Json(new { Status = 7 });
         }
 
         if (invention.CreatorPlayerId != playerId)
         {
-            return Results.Json(new { MFCGPPKIGPL = 6 });
+            return Results.Json(new { Status = 6 });
         }
 
         store.Inventions.Remove(invention);
@@ -954,7 +915,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         var inventions = LoadStore().Inventions
@@ -1027,8 +988,8 @@ public static class Inventions
     // both the readable invention fields and the nested Value/Invention object
     // (the same readable shape the save response already uses successfully), so
     // emit the readable projection at the top level and under both nested keys.
-    // Unknown keys are ignored by the client's deserialiser, which lets a
-    // single payload satisfy the readable and obfuscated contracts.
+    // Readable-only: the client's deserialiser rejects unknown keys, so no
+    // obfuscated member names are mixed in.
     private static IResult HandlePersonalDetails(HttpRequest request, long inventionId)
     {
         var store = LoadStore();
@@ -1050,8 +1011,7 @@ public static class Inventions
         // Wrapper shape matches the proven reference: readable permission and
         // version fields, the nested readable invention object under both
         // Value and Invention, and the blob metadata the preview downloads
-        // before spawning. Extra keys are ignored by the client's
-        // deserialiser, so the same payload also stays useful to the wire DTO.
+        // before spawning.
         var payload = new Dictionary<string, object?>
         {
             ["InventionId"] = invention.InventionId,
@@ -1084,19 +1044,11 @@ public static class Inventions
             ["Invention"] = client
         };
 
-        // Obfuscated MJECFNEOIDO/JBOFDIJGPBG fields, for clients that map the
-        // invention through the wire DTO instead of the readable projection.
+        // The readable list projection (Summary) stays merged in so a details
+        // payload and a v2/mine item expose identical field names.
         foreach (var pair in Summary(invention))
         {
             payload.TryAdd(pair.Key, pair.Value);
-        }
-
-        if (version != null)
-        {
-            foreach (var pair in VersionWire(invention, version))
-            {
-                payload.TryAdd(pair.Key, pair.Value);
-            }
         }
 
         return Results.Json(payload);
@@ -1107,7 +1059,7 @@ public static class Inventions
            ?? invention.Versions.OrderByDescending(v => v.VersionNumber).FirstOrDefault();
 
     private static List<object> TagList(InventionRecord invention)
-        => invention.Tags.Select(tag => (object)new { Tag = tag, Type = 1 }).ToList();
+        => (invention.Tags ?? new List<string>()).Select(tag => (object)new { Tag = tag, Type = 1 }).ToList();
 
     // Readable invention projection. Mirrors the save-response invention object
     // so a details/preview payload can never disagree with what was saved.
@@ -1178,10 +1130,10 @@ public static class Inventions
             ["InventionVersion"] = clientVersion,
             ["LatestVersion"] = clientVersion,
             ["CanSpawn"] = version != null,
-            ["Tags"] = invention.Tags,
-            ["TagNames"] = invention.Tags,
-            ["ReferencedInventions"] = invention.ReferencedInventions,
-            ["ReferencedInventionIds"] = invention.ReferencedInventions,
+            ["Tags"] = invention.Tags ?? new List<string>(),
+            ["TagNames"] = invention.Tags ?? new List<string>(),
+            ["ReferencedInventions"] = invention.ReferencedInventions ?? new List<long>(),
+            ["ReferencedInventionIds"] = invention.ReferencedInventions ?? new List<long>(),
             ["CreatedAt"] = invention.CreatedAt.ToString("O"),
             ["CreationDate"] = invention.CreatedAt.ToString("O"),
             ["FirstPublishedAt"] = invention.CreatedAt.ToString("O"),
@@ -1229,7 +1181,7 @@ public static class Inventions
         var results = ids
             .Select(id => Find(store, id))
             .Where(invention => invention != null)
-            .Select(invention => InventionData(invention!))
+            .Select(invention => Summary(invention!))
             .ToList();
 
         return Results.Json(results);
@@ -1264,7 +1216,7 @@ public static class Inventions
         long playerId = GetPlayerId(request);
         if (playerId <= 0)
         {
-            return Results.Json(new { MFCGPPKIGPL = 2 }, statusCode: 401);
+            return Results.Json(new { Status = 2 }, statusCode: 401);
         }
 
         var invention = Find(LoadStore(), GetLongQuery(request, "id", "inventionId"));
