@@ -17,6 +17,8 @@ public class LoggedInUser
     public RoomInstance currentInstance { get; set; }
     public List<PlayerSetting> ps { get; set; }
 
+    private static readonly object PersistLock = new();
+
     public void UpdateHeartbeat()
     {
         heartbeat = new()
@@ -35,7 +37,12 @@ public class LoggedInUser
         {
             heartbeat.roomInstance = currentInstance;
         }
-        
-        File.WriteAllText("ServerData/LoggedInUsers.json", JsonSerializer.Serialize(Auth.currentUsers));
+
+        // Concurrent heartbeat/matchmake requests can otherwise collide on the
+        // same file and surface as 500s that look like dropped presence.
+        lock (PersistLock)
+        {
+            File.WriteAllText("ServerData/LoggedInUsers.json", JsonSerializer.Serialize(Auth.currentUsers));
+        }
     }
 }
