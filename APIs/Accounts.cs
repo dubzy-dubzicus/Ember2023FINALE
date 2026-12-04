@@ -36,6 +36,7 @@ public static class Accounts
         
         File.WriteAllText("ServerData/Accounts/" + accountId + "/user.json", JsonSerializer.Serialize(tAccount));
         File.WriteAllText("ServerData/Accounts/" + accountId + "/Outfits.json", "[]");
+        File.Copy("equipment.json", "ServerData/Accounts/" + accountId + "/Equipment.json");
         File.Copy("DefaultPlayerSettings.json", "ServerData/Accounts/" + accountId + "/PlayerSettings.json");
         File.WriteAllText("ServerData/Accounts/" + accountId + "/avoidjuniors", "false");
         File.Copy("DefaultAvatar.json", "ServerData/Accounts/" + accountId + "/Avatar.json");

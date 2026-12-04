@@ -1225,3 +1225,4 @@ C:\Users\dubzy\AppData\Local\Temp\opencode\gallium-build-check\Gallium.deps.json
 C:\Users\dubzy\AppData\Local\Temp\opencode\gallium-build-check\Gallium.runtimeconfig.json
 C:\Users\dubzy\AppData\Local\Temp\opencode\gallium-build-check\Gallium.dll
 C:\Users\dubzy\AppData\Local\Temp\opencode\gallium-build-check\Gallium.pdb
+C:\Users\dubzy\Documents\GitHub\Ember2023FINALE\bin\Release\net8.0\ServerData\Accounts\3\Equipment.json

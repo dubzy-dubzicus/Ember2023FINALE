@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
 
 namespace asdfasdf.APIs;
@@ -6,6 +7,75 @@ namespace asdfasdf.APIs;
 public static class Econ
 {
     private static List<OutfitSaveRequest> outfits;
+
+    // Equipment skins (basketball, Maker Pen, swords, ...) are selected by the
+    // client through POST/PUT /api/equipment/v1/update, which only flips the
+    // Favorited flag on the matching modification. The unlocked list is served
+    // back from /api/equipment/v2/getUnlocked on the next login, so it has to be
+    // stored per account instead of re-reading the static seed every time.
+    private static readonly object EquipmentLock = new();
+
+    private static string EquipmentPath(int accountId)
+    {
+        return "ServerData/Accounts/" + accountId + "/Equipment.json";
+    }
+
+    private static string EnsureEquipmentFile(int accountId)
+    {
+        string path = EquipmentPath(accountId);
+
+        if (!File.Exists(path))
+        {
+            Directory.CreateDirectory("ServerData/Accounts/" + accountId);
+            File.Copy("equipment.json", path, overwrite: false);
+        }
+
+        return path;
+    }
+
+    private static LoggedInUser? UserForRequest(HttpRequest request)
+    {
+        string auth = request.Headers.Authorization.ToString();
+
+        if (string.IsNullOrEmpty(auth))
+        {
+            return null;
+        }
+
+        foreach (var user in Auth.currentUsers)
+        {
+            if (user.token == auth)
+            {
+                return user;
+            }
+        }
+
+        return null;
+    }
+
+    private static string? StringValue(JsonObject obj, string name)
+    {
+        JsonNode? node = obj[name];
+
+        if (node is not JsonValue value || !value.TryGetValue<string>(out string? text))
+        {
+            return null;
+        }
+
+        return text;
+    }
+
+    private static bool BoolValue(JsonObject obj, string name, bool fallback = false)
+    {
+        JsonNode? node = obj[name];
+
+        if (node is not JsonValue value || !value.TryGetValue<bool>(out bool flag))
+        {
+            return fallback;
+        }
+
+        return flag;
+    }
     
     public static void Init(WebApplication app)
     {
@@ -306,11 +376,187 @@ public static class Econ
             return Results.NotFound();
         }).DisableAntiforgery();
 
-        app.MapGet("/api/equipment/v2/getUnlocked", () =>
+        app.MapGet("/api/equipment/v2/getUnlocked", (HttpRequest request) =>
         {
-            app.Logger.LogWarning("(econ) /api/equipment/v2/getUnlocked STUB");
+            LoggedInUser? user = UserForRequest(request);
 
-            return File.ReadAllText("equipment.json");
+            if (user == null)
+            {
+                // Unauthenticated callers still get the catalogue; logged-in
+                // callers get their own copy with saved skin favourites.
+                return File.ReadAllText("equipment.json");
+            }
+
+            lock (EquipmentLock)
+            {
+                string path = EnsureEquipmentFile(user.id);
+                return File.ReadAllText(path);
+            }
+        });
+
+        // The client persists tool/equipment skin choices by favouriting the
+        // modification (see "Favorite skin set." in the client). Without this
+        // route the request 404s and the skin resets on the next launch.
+        app.MapMethods("/api/equipment/v1/update", new[] { "POST", "PUT" }, async (HttpRequest request) =>
+        {
+            LoggedInUser? user = UserForRequest(request);
+
+            if (user == null)
+            {
+                return Results.Unauthorized();
+            }
+
+            string body;
+
+            using (var reader = new StreamReader(request.Body))
+            {
+                body = await reader.ReadToEndAsync();
+            }
+
+            JsonNode? root;
+
+            try
+            {
+                root = JsonNode.Parse(body);
+            }
+            catch (JsonException)
+            {
+                return Results.BadRequest(new { success = false, error = "Invalid request body." });
+            }
+
+            JsonArray updates;
+
+            if (root is JsonArray array)
+            {
+                updates = array;
+            }
+            else if (root is JsonObject obj)
+            {
+                JsonArray? wrapped = null;
+
+                // The client normally posts a bare array, but the reference
+                // servers also accept a few wrapper shapes. Match the wrapper
+                // name without caring about casing so "Items"/"Equipment" work.
+                foreach (var property in obj)
+                {
+                    if (property.Value is not JsonArray candidateArray)
+                    {
+                        continue;
+                    }
+
+                    if (property.Key.Equals("items", StringComparison.OrdinalIgnoreCase) ||
+                        property.Key.Equals("equipment", StringComparison.OrdinalIgnoreCase) ||
+                        property.Key.Equals("equipments", StringComparison.OrdinalIgnoreCase) ||
+                        property.Key.Equals("results", StringComparison.OrdinalIgnoreCase) ||
+                        property.Key.Equals("updates", StringComparison.OrdinalIgnoreCase))
+                    {
+                        wrapped = candidateArray;
+                        break;
+                    }
+                }
+
+                updates = wrapped ?? new JsonArray(obj.DeepClone());
+            }
+            else
+            {
+                return Results.BadRequest(new { success = false, error = "Invalid request body." });
+            }
+
+            lock (EquipmentLock)
+            {
+                string path = EnsureEquipmentFile(user.id);
+                JsonArray catalogue;
+
+                try
+                {
+                    catalogue = JsonNode.Parse(File.ReadAllText(path))?.AsArray() ?? new JsonArray();
+                }
+                catch (JsonException)
+                {
+                    catalogue = new JsonArray();
+                }
+
+                Dictionary<string, JsonObject> byGuid = new(StringComparer.OrdinalIgnoreCase);
+                Dictionary<string, JsonObject> byPrefabAndGuid = new(StringComparer.Ordinal);
+
+                foreach (JsonNode? node in catalogue)
+                {
+                    if (node is not JsonObject item)
+                    {
+                        continue;
+                    }
+
+                    string? guid = StringValue(item, "ModificationGuid");
+                    string? prefab = StringValue(item, "PrefabName");
+
+                    if (string.IsNullOrEmpty(guid))
+                    {
+                        continue;
+                    }
+
+                    byGuid[guid] = item;
+
+                    if (!string.IsNullOrEmpty(prefab))
+                    {
+                        byPrefabAndGuid[prefab + "\n" + guid] = item;
+                    }
+                }
+
+                int applied = 0;
+
+                foreach (JsonNode? node in updates)
+                {
+                    if (node is not JsonObject update)
+                    {
+                        continue;
+                    }
+
+                    string? guid = StringValue(update, "ModificationGuid");
+                    string? prefab = StringValue(update, "PrefabName");
+
+                    if (string.IsNullOrEmpty(guid))
+                    {
+                        continue;
+                    }
+
+                    JsonObject? item = null;
+
+                    if (!string.IsNullOrEmpty(prefab))
+                    {
+                        byPrefabAndGuid.TryGetValue(prefab + "\n" + guid, out item);
+                    }
+
+                    if (item == null)
+                    {
+                        byGuid.TryGetValue(guid, out item);
+                    }
+
+                    if (item == null)
+                    {
+                        continue;
+                    }
+
+                    item["Favorited"] = BoolValue(update, "Favorited");
+                    applied++;
+                }
+
+                File.WriteAllText(path, catalogue.ToJsonString());
+
+                app.Logger.LogInformation(
+                    $"(econ) /api/equipment/v1/update account={user.id} entries={updates.Count} applied={applied}");
+
+                if (applied != updates.Count)
+                {
+                    // Most likely an unknown guid or an unexpected body shape.
+                    // Keep a short preview so the next client test is easy to
+                    // diagnose without dumping the whole equipment list.
+                    string preview = body.Length > 400 ? body.Substring(0, 400) : body;
+                    app.Logger.LogWarning(
+                        $"(econ) equipment update account={user.id} skipped={updates.Count - applied} body={preview}");
+                }
+            }
+
+            return Results.Ok(new { success = true });
         });
 
         app.MapGet("/api/consumables/v2/getUnlocked", () =>

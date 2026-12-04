@@ -1,0 +1,614 @@
+info: Gallium[0]
+      Gallium/GalNet backend ready on http://127.0.0.1:2059 (public entry https://ember.tail298318.ts.net)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:2059
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\dubzy\Documents\GitHub\Ember2023FINALE
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /hub/v1/negotiate
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /hub/v1
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 101
+info: Gallium[0]
+      {"protocol":"json", "version": 1}
+info: Gallium[0]
+      33
+info: Gallium[0]
+      sending
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /thread
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /api/relationships/v2/get
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /thread
+warn: Gallium[0]
+      (Chat) /thread STUB
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":1,"invocationId":"1","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Gallium[0]
+      {"type":1,"invocationId":"2","nonblocking":false,"target":"SubscribeToPlayers","arguments":[{"PlayerIds":[3]}]}
+info: Gallium[0]
+      111
+info: Gallium[0]
+      SubscribeToPlayers
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v2/getUnlocked
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Gallium[0]
+      (econ) /api/equipment/v1/update account=3 entries=1 applied=1
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v2/getUnlocked
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Gallium[0]
+      (econ) /api/equipment/v1/update account=3 entries=1 applied=1
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v2/getUnlocked
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: PUT
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Gallium[0]
+      (econ) /api/equipment/v1/update account=3 entries=1 applied=1
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: PUT
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Gallium[0]
+      (econ) /api/equipment/v1/update account=3 entries=1 applied=1
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v2/getUnlocked
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: GET
+      Scheme: http
+      PathBase: 
+      Path: /recnet/
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 401
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /api/equipment/v1/update
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 400
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /player/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 200
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[1]
+      Request:
+      Protocol: HTTP/1.1
+      Method: POST
+      Scheme: http
+      PathBase: 
+      Path: /data/heartbeat
+info: Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware[2]
+      Response:
+      StatusCode: 201
+info: Gallium[0]
+      {"type":6}
+info: Gallium[0]
+      10
+info: Gallium[0]
+      type 6 ping or something idfk

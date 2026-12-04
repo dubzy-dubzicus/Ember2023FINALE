@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "2XFgn7G85/ItT/HaCzumYxclzJTgzvZj1ROYhf6HvGE=",
+  "Hash": "UyYCPgDKoPFZ4yerac8YXLSXlh5pweHQK52d7KGhTjM=",
   "Source": "Gallium",
   "BasePath": "_content/Gallium",
   "Mode": "Default",
@@ -16,6 +16,25 @@
     }
   ],
   "Assets": [
+    {
+      "Identity": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\2c6d7d87-571d-4edb-81ae-94deb6177e3e.jpg",
+      "SourceId": "Gallium",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\",
+      "BasePath": "_content/Gallium",
+      "RelativePath": "2c6d7d87-571d-4edb-81ae-94deb6177e3e.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\2c6d7d87-571d-4edb-81ae-94deb6177e3e.jpg"
+    },
     {
       "Identity": "C:\\Users\\dubzy\\Documents\\GitHub\\Ember2023FINALE\\wwwroot\\47715e62-962c-4eb6-82cf-f30b248ccd93.jpg",
       "SourceId": "Gallium",
